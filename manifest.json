@@ -1,0 +1,10 @@
+{
+  "name": "FN FOOD MART",
+  "short_name": "FN FOOD MART",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#f6faf7",
+  "theme_color": "#176b45",
+  "description": "খাঁটি পণ্যের বিশ্বস্ত ঠিকানা",
+  "icons": []
+}
