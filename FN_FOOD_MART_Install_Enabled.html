@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#e34b16">
+<meta name="description" content="FN FOOD MART — খাঁটি পণ্যের বিশ্বস্ত ঠিকানা">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop stop-color='%23ff9b22'/%3E%3Cstop offset='1' stop-color='%23d92718'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='25' fill='url(%23g)'/%3E%3Cpath d='M30 72V28h42v11H43v7h25v11H43v15z' fill='white'/%3E%3C/svg%3E">
+<title>FN FOOD MART</title>
+<style>
+:root{--green:#e34b16;--deep:#a92716;--mint:#fff0e8;--gold:#ffad32;--ink:#35251f;--muted:#89776f;--white:#fff;--line:#f0dfd7;--shadow:0 8px 24px #7a281212}
+*{box-sizing:border-box}body{margin:0;background:#fff9f5;color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",sans-serif}
+header{background:linear-gradient(120deg,var(--deep),#f07820);color:white;padding:16px max(16px,calc((100% - 1100px)/2));position:sticky;top:0;z-index:5;box-shadow:0 4px 18px #7a281230}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{display:flex;align-items:center;gap:10px}.logo{width:43px;height:43px;border-radius:14px;background:linear-gradient(135deg,#ffb02e,#d92718);color:white;display:grid;place-items:center;font-weight:900;font-size:20px;box-shadow:0 3px 10px #6b1c1830}.brand h1{font-size:19px;margin:0;letter-spacing:.4px}.brand small{display:block;color:#ffe5d5;font-size:11px}.head-actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:12px;padding:10px 14px;font-weight:700;cursor:pointer}.btn-light{background:#ffffff20;color:white;border:1px solid #ffffff50}.btn-green{background:linear-gradient(120deg,#e34b16,#b82b18);color:white}.btn-gold{background:var(--gold);color:#48240b}.container{max-width:1100px;margin:auto;padding:18px 16px 100px}
+.hero{background:linear-gradient(120deg,#fff0e5,#fff8e8);border:1px solid #f2dfd0;border-radius:22px;padding:24px;display:grid;grid-template-columns:1.4fr .8fr;gap:12px;align-items:center;overflow:hidden}
+.hero h2{font-size:clamp(24px,4vw,36px);margin:0 0 8px;color:var(--deep)}.hero p{margin:0;color:#76594d;line-height:1.7}.hero-badge{justify-self:center;background:#fff;border:1px solid #f0d8c3;border-radius:50%;width:145px;height:145px;display:grid;place-items:center;font-size:66px;box-shadow:var(--shadow)}
+.search{display:flex;gap:8px;margin:20px 0}.search input{flex:1;min-width:0;border:1px solid var(--line);border-radius:13px;padding:13px 15px;font:inherit;background:white;outline-color:var(--green)}
+.section-title{display:flex;align-items:center;justify-content:space-between;margin:24px 0 12px}.section-title h3{margin:0;font-size:19px}.muted{color:var(--muted);font-size:13px}
+.categories{display:flex;gap:9px;overflow:auto;padding:2px 0 8px}.chip{white-space:nowrap;background:white;border:1px solid var(--line);border-radius:999px;padding:9px 15px;cursor:pointer;color:#65483d}.chip.active{background:var(--green);color:white;border-color:var(--green)}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}.card{background:white;border:1px solid var(--line);border-radius:17px;overflow:hidden;box-shadow:var(--shadow)}.photo{height:155px;background:linear-gradient(135deg,#fff2e8,#fff8e9);display:flex;align-items:center;justify-content:center;gap:5px;overflow:auto;padding:8px}.photo img{width:100%;height:100%;object-fit:cover;border-radius:10px}.photo.multi img{width:75%;flex:0 0 75%}.card-body{padding:13px}.card h4{margin:0 0 5px;font-size:15px}.price{font-weight:850;color:var(--green);font-size:17px}.old-price{text-decoration:line-through;color:#9b8a83;font-size:12px;margin-right:5px}.unit{font-size:12px;color:var(--muted);font-weight:500}.card-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:11px}.add{background:var(--mint);color:var(--deep);border:0;border-radius:10px;padding:9px 12px;font-weight:800;cursor:pointer}
+.panel{background:white;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:20px}.panel h3{margin:0 0 12px}.field{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:10px;font:inherit;margin:5px 0 10px}.field:focus{outline-color:var(--green)}.row{display:grid;grid-template-columns:1fr 1fr;gap:10px}.admin-tools{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}.hidden{display:none!important}.notice{padding:11px;border-radius:10px;background:#fff3df;color:#80501a;font-size:13px;margin:10px 0}.product-admin{border:1px solid var(--line);padding:10px;border-radius:12px;margin:8px 0;display:flex;justify-content:space-between;gap:8px;align-items:center}.product-admin button{margin:2px}
+.cart-float{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);z-index:6;background:var(--deep);color:white;border:0;border-radius:999px;padding:13px 22px;box-shadow:0 8px 25px #7a281270;font-weight:800;cursor:pointer}
+.modal{display:none;position:fixed;inset:0;background:#2b1714dd;z-index:10;align-items:flex-end;justify-content:center;padding:12px}.modal.show{display:flex}.sheet{background:white;width:min(600px,100%);max-height:88vh;overflow:auto;border-radius:22px;padding:20px}.sheet-head{display:flex;justify-content:space-between;align-items:center}.close{border:0;background:#fff0e8;border-radius:50%;width:35px;height:35px;font-size:20px;cursor:pointer}.cart-line{display:flex;justify-content:space-between;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}.qty button{border:0;border-radius:7px;padding:4px 9px;background:var(--mint);color:var(--deep);font-weight:bold}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px 10px}.empty{grid-column:1/-1;text-align:center;padding:30px;background:white;border-radius:16px;color:var(--muted)}
+.welcome-screen{min-height:calc(100vh - 76px);display:grid;place-items:center;padding:24px 16px;background:radial-gradient(circle at top right,#ffe9dc,transparent 45%),#fff9f5}.welcome-card{width:min(460px,100%);background:#fff;border:1px solid var(--line);border-radius:26px;padding:34px 25px;text-align:center;box-shadow:0 18px 55px #7a281216}.welcome-logo{width:76px;height:76px;margin:0 auto 16px;border-radius:23px;background:linear-gradient(135deg,#ffad2e,#d92718);color:#fff;display:grid;place-items:center;font-size:30px;font-weight:900;box-shadow:0 8px 20px #d94a2530}.welcome-card h2{margin:0;color:var(--deep);font-size:25px}.welcome-card p{color:var(--muted);line-height:1.7;margin:9px 0 20px}.welcome-card .btn{width:100%;padding:14px;font-size:15px}.welcome-note{font-size:12px!important;margin:14px 0 0!important}
+.payment-options{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:8px 0 12px}.payment-option{border:1.5px solid var(--line);background:#fff;border-radius:13px;padding:11px 7px;display:flex;align-items:center;justify-content:center;gap:7px;cursor:pointer;font:inherit;font-weight:800;color:var(--ink);min-height:58px}.payment-option.selected{border-color:var(--green);background:#fff4ed;box-shadow:0 0 0 2px #e34b1618}.pay-logo{width:34px;height:34px;border-radius:10px;display:grid;place-items:center;color:white;font-size:11px;font-weight:950;letter-spacing:-.7px;flex:0 0 auto}.pay-bkash{background:#d12053}.pay-nagad{background:linear-gradient(135deg,#f58220,#e34a16)}.pay-rocket{background:#8b2b83}.pay-cod{background:#6b756e;font-size:18px}.payment-info{border:1px solid #f0d8ca;background:#fff8f3;border-radius:12px;padding:12px;margin:7px 0 13px}.payment-info strong{color:var(--deep)}.payment-number-row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:6px}.payment-number{font-size:18px;font-weight:900;letter-spacing:.5px;color:#34231d}.copy-number{border:0;border-radius:9px;background:#ffe5d6;color:#8f2c18;padding:8px 11px;font-weight:800;cursor:pointer}.payment-help{font-size:12px;color:var(--muted);margin:6px 0 0}
+@media(max-width:800px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.hero{grid-template-columns:1fr}.hero-badge{display:none}}
+@media(max-width:560px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.photo{height:120px}.container{padding:13px 12px 95px}.hero{padding:19px}.brand h1{font-size:16px}.head-actions .btn{padding:9px 10px;font-size:12px}.row{grid-template-columns:1fr}.payment-options{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}.payment-option{font-size:12px;gap:4px;padding:9px 4px}.pay-logo{width:29px;height:29px;font-size:9px}.payment-number{font-size:16px}}
+</style>
+</head>
+<body>
+<header><div class="top">
+  <div class="brand"><div class="logo">F</div><div><h1>FN FOOD MART</h1><small>খাঁটি পণ্যের বিশ্বস্ত ঠিকানা</small></div></div>
+  <div class="head-actions"><button class="btn btn-light" id="loginBtn" onclick="login()">Google দিয়ে লগইন</button><button class="btn btn-light hidden" id="logoutBtn" onclick="logout()">লগআউট</button><button class="btn btn-light hidden" id="cartHeadBtn" onclick="openCart()">🛒 কার্ট <span id="headCount">0</span></button><button class="btn btn-light hidden" id="adminJump" onclick="document.getElementById('admin').scrollIntoView({behavior:'smooth'})">অ্যাডমিন</button><button class="btn btn-light hidden" id="installBtn" type="button">📲 অ্যাপ ইনস্টল করুন</button></div>
+</div></header>
+<section id="welcomeScreen" class="welcome-screen">
+  <div class="welcome-card">
+    <div class="welcome-logo">F</div>
+    <h2>FN FOOD MART</h2>
+    <p>খাঁটি পণ্যের বিশ্বস্ত ঠিকানা।<br>আমাদের পণ্য দেখতে ও অর্ডার করতে Google অ্যাকাউন্ট দিয়ে লগইন করুন।</p>
+    <button class="btn btn-green" onclick="login()">🔐 Google দিয়ে লগইন করুন</button>
+    <p class="welcome-note">নিরাপদ প্রবেশ • সহজ অর্ডার • বিশ্বস্ত পণ্য</p>
+  </div>
+</section>
+<div id="appShell" class="hidden">
+<main class="container">
+  <section class="hero"><div><h2>প্রাকৃতিক স্বাদ, বিশ্বস্ত পছন্দ</h2><p>খেজুর, মধু, বাদামসহ বাছাই করা খাদ্যপণ্য এখন এক জায়গায়। পছন্দের পণ্য বেছে কার্টে যোগ করুন এবং অর্ডার পাঠান।</p></div><div class="hero-badge">🍯</div></section>
+  <div class="search"><input id="search" placeholder="পণ্যের নাম লিখে খুঁজুন..." oninput="renderProducts()"><button class="btn btn-green" onclick="renderProducts()">খুঁজুন</button></div>
+  <div class="section-title"><h3>পণ্যের ক্যাটাগরি</h3><span class="muted">আপনার পছন্দ বেছে নিন</span></div><div class="categories" id="categories"></div>
+  <div class="section-title"><h3>আমাদের পণ্য</h3><span class="muted" id="productCount"></span></div><div class="grid" id="products"><div class="empty">পণ্য লোড হচ্ছে...</div></div>
+  <section class="panel hidden" id="admin">
+    <h3>🔐 অ্যাডমিন প্যানেল</h3>
+    <p class="muted" id="authStatus">পণ্য পরিচালনার জন্য অ্যাডমিন Gmail দিয়ে লগইন করুন।</p>
+    <div id="adminArea" class="hidden">
+      <div class="notice">ছবি GitHub Repository-তে আপলোড করে ছবির Raw URL নিচের ঘরে দিন। একাধিক ছবি দিতে হলে প্রতিটি URL আলাদা লাইনে লিখুন। উদাহরণ: https://raw.githubusercontent.com/USERNAME/REPO/main/images/honey.jpg</div>
+      <input class="field" id="pname" placeholder="পণ্যের নাম">
+      <div class="row"><input class="field" id="pcat" placeholder="ক্যাটাগরি (যেমন: মধু)"><input class="field" id="punit" placeholder="পরিমাণ (যেমন: ৫০০ গ্রাম)"></div>
+      <div class="row"><input class="field" id="pprice" type="number" min="0" placeholder="নিয়মিত দাম (টাকা)"><input class="field" id="poffer" type="number" min="0" placeholder="অফার দাম (না থাকলে খালি)"></div>
+      <div class="row"><input class="field" id="pstock" type="number" min="0" placeholder="স্টক সংখ্যা"><input class="field" id="pemoji" placeholder="ছবি না থাকলে ইমোজি" value="🛍️"></div>
+      <textarea class="field" id="pdesc" rows="2" placeholder="পণ্যের বিবরণ (ঐচ্ছিক)"></textarea>
+      <textarea class="field" id="pimages" rows="3" placeholder="ছবির Raw URL — প্রতি লাইনে একটি"></textarea>
+      <div class="admin-tools"><button class="btn btn-green" id="saveProductBtn" onclick="saveProduct()">＋ পণ্য যোগ করুন</button><button class="btn" style="background:#fff0e8" onclick="resetProductForm()">ফর্ম পরিষ্কার</button></div>
+      <h4>পণ্য পরিচালনা</h4><div id="adminProducts"></div>
+      <h4>গ্রাহকের অর্ডার</h4><div id="adminOrders"></div>
+    </div>
+  </section>
+  <footer>© FN FOOD MART • খাঁটি পণ্যের বিশ্বস্ত ঠিকানা</footer>
+</main>
+<button class="cart-float hidden" id="cartFloatBtn" onclick="openCart()">🛒 কার্ট দেখুন · <span id="floatCount">0</span> টি পণ্য</button>
+</div>
+<div class="modal" id="cartModal" onclick="if(event.target===this)closeCart()"><div class="sheet">
+  <div class="sheet-head"><h3>🛒 আপনার কার্ট</h3><button class="close" onclick="closeCart()">×</button></div>
+  <div id="cartItems"></div><h3 id="total" style="text-align:right">মোট: ৳০</h3><h3>অর্ডারের তথ্য</h3>
+  <input class="field" id="customerName" placeholder="আপনার নাম"><input class="field" id="customerPhone" placeholder="মোবাইল নম্বর"><textarea class="field" id="customerAddress" rows="3" placeholder="সম্পূর্ণ ডেলিভারি ঠিকানা"></textarea>
+  <label class="muted" style="display:block;margin:5px 0">পেমেন্ট পদ্ধতি নির্বাচন করুন</label>
+  <div class="payment-options" id="paymentOptions">
+    <button type="button" class="payment-option selected" data-payment="bKash"><span class="pay-logo pay-bkash">bKash</span><span>bKash</span></button>
+    <button type="button" class="payment-option" data-payment="Nagad"><span class="pay-logo pay-nagad">N</span><span>Nagad</span></button>
+    <button type="button" class="payment-option" data-payment="Rocket"><span class="pay-logo pay-rocket">R</span><span>Rocket</span></button>
+    <button type="button" class="payment-option" data-payment="Cash on Delivery"><span class="pay-logo pay-cod">৳</span><span>ক্যাশ অন ডেলিভারি</span></button>
+  </div>
+  <select class="field" id="payment" style="display:none"><option value="bKash">bKash</option><option value="Nagad">Nagad</option><option value="Rocket">Rocket</option><option value="Cash on Delivery">ক্যাশ অন ডেলিভারি</option></select>
+  <div class="payment-info" id="paymentInfo"><strong id="paymentLabel">bKash পেমেন্ট নম্বর</strong><div class="payment-number-row"><span class="payment-number" id="paymentNumber">01327335497</span><button type="button" class="copy-number" id="copyPaymentNumber">নম্বর কপি</button></div><p class="payment-help" id="paymentHelp">পেমেন্ট করার আগে অর্ডার পাঠান। পেমেন্টের বিস্তারিত নিশ্চিত করতে বিক্রেতার নির্দেশনা অনুসরণ করুন।</p></div>
+  <button class="btn btn-green" style="width:100%;padding:13px" onclick="placeOrder()">অর্ডার পাঠান</button>
+  <p class="muted">অর্ডার পাঠাতে Google Login করতে হবে।</p>
+</div></div>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-app.js";
+import {getAuth,GoogleAuthProvider,signInWithPopup,signOut,onAuthStateChanged} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-auth.js";
+import {getFirestore,collection,doc,addDoc,setDoc,deleteDoc,onSnapshot,query,orderBy,serverTimestamp,updateDoc} from "https://www.gstatic.com/firebasejs/11.10.0/firebase-firestore.js";
+
+const firebaseConfig={
+ apiKey:"AIzaSyAuFZysPsfjUP6cd1RiKvtIq9c0IW5i_zQ",
+ authDomain:"fn-food-mart.firebaseapp.com",
+ projectId:"fn-food-mart",
+ storageBucket:"fn-food-mart.firebasestorage.app",
+ messagingSenderId:"1053056264592",
+ appId:"1:1053056264592:web:aae10b4bf348b192746b15",
+ measurementId:"G-TQC0QYE7JE"
+};
+const ADMIN_EMAIL="faiyaazfahim608@gmail.com";
+const PAYMENT_NUMBERS={bKash:"01327335497",Nagad:"01640592773",Rocket:"01327335497"};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app),provider=new GoogleAuthProvider();
+let currentUser=null,isAdmin=false,products=[],cart=JSON.parse(localStorage.getItem("fnfm_cart")||"{}"),activeCat="সব",editingId=null,productsUnsub=null,ordersUnsub=null;
+const money=n=>"৳"+Number(n||0).toLocaleString("bn-BD");
+const $=id=>document.getElementById(id);
+function esc(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function productPrice(p){return Number(p.offerPrice)>0&&Number(p.offerPrice)<Number(p.price)?Number(p.offerPrice):Number(p.price)}
+window.login=async()=>{try{await signInWithPopup(auth,provider)}catch(e){alert("লগইন হয়নি: "+e.message)}};
+window.logout=async()=>{await signOut(auth)};
+onAuthStateChanged(auth,user=>{
+ currentUser=user;
+ isAdmin=!!user && user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase() && user.emailVerified===true;
+ $("welcomeScreen").classList.toggle("hidden",!!user);
+ $("appShell").classList.toggle("hidden",!user);
+ $("loginBtn").classList.toggle("hidden",!!user);
+ $("logoutBtn").classList.toggle("hidden",!user);
+ $("cartHeadBtn").classList.toggle("hidden",!user);
+ $("cartFloatBtn").classList.toggle("hidden",!user);
+ $("adminJump").classList.toggle("hidden",!isAdmin);
+ $("admin").classList.toggle("hidden",!isAdmin);
+ $("adminArea").classList.toggle("hidden",!isAdmin);
+ $("authStatus").textContent=user?(isAdmin?"অ্যাডমিন হিসেবে লগইন করেছেন: "+user.email:"লগইন করেছেন: "+user.email+" — অ্যাডমিন সুবিধা নেই।"):"পণ্য পরিচালনার জন্য নির্ধারিত অ্যাডমিন Gmail দিয়ে লগইন করুন।";
+ if(productsUnsub)productsUnsub();
+ productsUnsub=onSnapshot(collection(db,"products"),snap=>{products=snap.docs.map(d=>({id:d.id,...d.data()}));categories();renderProducts();if(isAdmin)renderAdminProducts()},err=>{console.error(err);$("products").innerHTML='<div class="empty">পণ্য লোড করা যায়নি। Firestore Rules পরীক্ষা করুন।</div>'});
+ if(ordersUnsub)ordersUnsub();
+ if(isAdmin)ordersUnsub=onSnapshot(query(collection(db,"orders"),orderBy("createdAt","desc")),snap=>renderAdminOrders(snap.docs.map(d=>({id:d.id,...d.data()}))),err=>console.error(err));
+ else ordersUnsub=null;
+});
+function categories(){let cats=["সব",...new Set(products.map(p=>p.cat).filter(Boolean))];if(!cats.includes(activeCat))activeCat="সব";$("categories").innerHTML=cats.map(c=>`<button class="chip ${activeCat===c?'active':''}" data-cat="${esc(c)}">${esc(c)}</button>`).join("");$("categories").querySelectorAll("button").forEach(b=>b.onclick=()=>{activeCat=b.dataset.cat;categories();renderProducts()})}
+function renderProducts(){let q=$("search").value.trim().toLowerCase(),list=products.filter(p=>(activeCat==="সব"||p.cat===activeCat)&&String(p.name||"").toLowerCase().includes(q)&&p.active!==false);$("productCount").textContent=list.length+"টি পণ্য";$("products").innerHTML=list.length?list.map(p=>{let imgs=Array.isArray(p.images)?p.images:[],price=productPrice(p);return `<article class="card"><div class="photo ${imgs.length>1?'multi':''}">${imgs.length?imgs.slice(0,3).map(u=>`<img src="${esc(u)}" alt="${esc(p.name)}" loading="lazy" onerror="this.style.display='none'">`).join(""):esc(p.emoji||"🛍️")}</div><div class="card-body"><h4>${esc(p.name)}</h4><div>${price<Number(p.price)?`<span class="old-price">${money(p.price)}</span>`:""}<span class="price">${money(price)}</span> <span class="unit">/ ${esc(p.unit||"১টি")}</span></div><div class="card-foot"><span class="muted">${esc(p.cat||"")}${Number(p.stock)>=0?" · স্টক "+Number(p.stock):""}</span><button class="add" ${Number(p.stock)===0?'disabled':''} onclick="addToCart('${p.id}')">${Number(p.stock)===0?'স্টক শেষ':'＋ যোগ করুন'}</button></div></div></article>`}).join(""):'<div class="empty">কোনো পণ্য পাওয়া যায়নি।</div>'}
+window.addToCart=id=>{let p=products.find(x=>x.id===id);if(!p||Number(p.stock)===0)return;cart[id]=(cart[id]||0)+1;localStorage.setItem("fnfm_cart",JSON.stringify(cart));updateCount()};
+function updateCount(){let n=Object.values(cart).reduce((a,b)=>a+b,0);$("headCount").textContent=n;$("floatCount").textContent=n}
+window.openCart=()=>{if(!currentUser){alert("কার্ট ব্যবহার করতে আগে Google দিয়ে লগইন করুন।");return}$("cartModal").classList.add("show");renderCart();updatePaymentUI()};window.closeCart=()=>$("cartModal").classList.remove("show");
+function renderCart(){let entries=Object.entries(cart).filter(([id,q])=>q>0);let total=0;$("cartItems").innerHTML=entries.length?entries.map(([id,q])=>{let p=products.find(x=>x.id===id);if(!p)return "";let price=productPrice(p);total+=price*q;return `<div class="cart-line"><div><b>${esc(p.name)}</b><div class="muted">${money(price)} × ${q}</div></div><div class="qty"><button onclick="changeQty('${id}',-1)">−</button> ${q} <button onclick="changeQty('${id}',1)">+</button></div></div>`}).join(""):'<p class="muted">কার্ট এখনো খালি।</p>';$("total").textContent="মোট: "+money(total)}
+window.changeQty=(id,d)=>{cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];localStorage.setItem("fnfm_cart",JSON.stringify(cart));updateCount();renderCart()};
+function updatePaymentUI(){let method=$("payment").value,labels={bKash:"bKash পেমেন্ট নম্বর",Nagad:"Nagad পেমেন্ট নম্বর",Rocket:"Rocket পেমেন্ট নম্বর"};$("paymentOptions").querySelectorAll("button").forEach(b=>b.classList.toggle("selected",b.dataset.payment===method));if(method==="Cash on Delivery"){$("paymentInfo").classList.add("hidden");return}$("paymentInfo").classList.remove("hidden");$("paymentLabel").textContent=labels[method];$("paymentNumber").textContent=PAYMENT_NUMBERS[method];$("paymentHelp").textContent="পেমেন্ট করার আগে অর্ডার পাঠান। পেমেন্টের বিস্তারিত নিশ্চিত করতে বিক্রেতার নির্দেশনা অনুসরণ করুন।"}
+$("paymentOptions").querySelectorAll("button").forEach(b=>b.addEventListener("click",()=>{$("payment").value=b.dataset.payment;updatePaymentUI()}));
+$("copyPaymentNumber").addEventListener("click",async()=>{try{await navigator.clipboard.writeText($("paymentNumber").textContent);$("copyPaymentNumber").textContent="কপি হয়েছে";setTimeout(()=>$("copyPaymentNumber").textContent="নম্বর কপি",1600)}catch(e){alert("নম্বরটি কপি করা যায়নি। নিজে সিলেক্ট করে কপি করুন।")}});
+window.placeOrder=async()=>{try{if(!currentUser){alert("অর্ডার পাঠাতে আগে Google Login করুন।");return}let entries=Object.entries(cart).filter(([id,q])=>q>0);if(!entries.length){alert("কার্টে আগে পণ্য যোগ করুন।");return}let name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),address=$("customerAddress").value.trim();if(!name||!phone||!address){alert("নাম, মোবাইল নম্বর ও ঠিকানা পূরণ করুন।");return}let items=entries.map(([id,q])=>{let p=products.find(x=>x.id===id);if(!p)throw new Error("একটি পণ্য আর উপলভ্য নেই");return {productId:id,name:p.name,qty:q,price:productPrice(p),unit:p.unit||""}});let total=items.reduce((s,p)=>s+p.qty*p.price,0);await addDoc(collection(db,"orders"),{uid:currentUser.uid,email:currentUser.email||"",name,phone,address,payment:$("payment").value,paymentNumber:PAYMENT_NUMBERS[$("payment").value]||"",items,total,status:"নতুন অর্ডার",createdAt:serverTimestamp()});cart={};localStorage.setItem("fnfm_cart","{}");updateCount();renderCart();alert("আপনার অর্ডার গ্রহণ করা হয়েছে।");closeCart()}catch(e){alert("অর্ডার পাঠানো যায়নি: "+e.message)}};
+window.saveProduct=async()=>{if(!isAdmin)return alert("অ্যাডমিন অনুমতি নেই।");let name=$("pname").value.trim(),cat=$("pcat").value.trim(),unit=$("punit").value.trim(),price=Number($("pprice").value),offerPrice=Number($("poffer").value)||0,stock=Number($("pstock").value),emoji=$("pemoji").value.trim()||"🛍️",description=$("pdesc").value.trim(),images=$("pimages").value.split(/\n|,/).map(x=>x.trim()).filter(Boolean);if(!name||!cat||price<=0||!unit){alert("নাম, ক্যাটাগরি, পরিমাণ ও সঠিক দাম দিন।");return}if(images.some(u=>!/^https:\/\/(raw\.githubusercontent\.com|github\.com|images\.unsplash\.com|res\.cloudinary\.com)\//i.test(u))){if(!confirm("কিছু ছবির URL পরিচিত HTTPS image host-এর নয়। তারপরও সংরক্ষণ করবেন?"))return}let data={name,cat,unit,price,offerPrice,stock:Number.isFinite(stock)?stock:0,emoji,description,images,active:true,updatedAt:serverTimestamp()};try{if(editingId)await setDoc(doc(db,"products",editingId),data,{merge:true});else await addDoc(collection(db,"products"),{...data,createdAt:serverTimestamp()});resetProductForm();alert("পণ্য অনলাইনে সংরক্ষিত হয়েছে।")}catch(e){alert("সংরক্ষণ হয়নি: "+e.message)}};
+window.resetProductForm=()=>{editingId=null;["pname","pcat","punit","pprice","poffer","pstock","pdesc","pimages"].forEach(id=>$(id).value="");$("pemoji").value="🛍️";$("saveProductBtn").textContent="＋ পণ্য যোগ করুন"};
+window.editProduct=id=>{let p=products.find(x=>x.id===id);if(!p)return;editingId=id;$("pname").value=p.name||"";$("pcat").value=p.cat||"";$("punit").value=p.unit||"";$("pprice").value=p.price||"";$("poffer").value=p.offerPrice||"";$("pstock").value=p.stock??0;$("pemoji").value=p.emoji||"🛍️";$("pdesc").value=p.description||"";$("pimages").value=(p.images||[]).join("\n");$("saveProductBtn").textContent="পরিবর্তন সংরক্ষণ";$("admin").scrollIntoView({behavior:"smooth"})};
+window.removeProduct=async id=>{if(!isAdmin||!confirm("এই পণ্য মুছে ফেলবেন?"))return;try{await deleteDoc(doc(db,"products",id))}catch(e){alert("মুছতে পারেনি: "+e.message)}};
+function renderAdminProducts(){$("adminProducts").innerHTML=products.length?products.map(p=>`<div class="product-admin"><span><b>${esc(p.name)}</b><br><small>${money(productPrice(p))} · ${esc(p.unit||"")}</small></span><span><button class="btn" onclick="editProduct('${p.id}')">সম্পাদনা</button><button class="btn" style="background:#fde9e7;color:#9b2e25" onclick="removeProduct('${p.id}')">মুছুন</button></span></div>`).join(""):'<p class="muted">এখনো কোনো পণ্য নেই।</p>'}
+function renderAdminOrders(orders){$("adminOrders").innerHTML=orders.length?orders.map(o=>`<div class="product-admin" style="display:block"><b>${esc(o.name)} · ${money(o.total)}</b><br><small>${esc(o.phone)} · ${esc(o.address)} · ${esc(o.status)}</small><br><small>${(o.items||[]).map(i=>esc(i.name)+" × "+i.qty).join(", ")}</small><br><select class="field" data-order="${o.id}"><option ${o.status==="নতুন অর্ডার"?"selected":""}>নতুন অর্ডার</option><option ${o.status==="প্রসেসিং"?"selected":""}>প্রসেসিং</option><option ${o.status==="ডেলিভারি সম্পন্ন"?"selected":""}>ডেলিভারি সম্পন্ন</option><option ${o.status==="বাতিল"?"selected":""}>বাতিল</option></select></div>`).join(""):'<p class="muted">এখনো কোনো অর্ডার নেই।</p>';$("adminOrders").querySelectorAll("select").forEach(s=>s.onchange=async()=>{try{await updateDoc(doc(db,"orders",s.dataset.order),{status:s.value})}catch(e){alert("অর্ডারের অবস্থা বদলানো যায়নি: "+e.message)}})}
+onSnapshot(collection(db,"products"),snap=>{if(!currentUser){products=snap.docs.map(d=>({id:d.id,...d.data()}));categories();renderProducts()}},err=>console.error(err));
+
+/* FN FOOD MART INSTALL SYSTEM — login ছাড়াই ইনস্টল বাটন */
+let deferredPrompt = null;
+const installBtn = $("installBtn");
+
+function isAppInstalled() {
+  return window.matchMedia("(display-mode: standalone)").matches ||
+         window.navigator.standalone === true;
+}
+
+function updateInstallButton() {
+  installBtn.classList.toggle("hidden", isAppInstalled());
+}
+
+// পেজ চালু হলেই ইনস্টল বাটন দেখাবে (ইনস্টল না থাকলে)
+updateInstallButton();
+
+// Android Chrome-এর native install prompt
+window.addEventListener("beforeinstallprompt", event => {
+  event.preventDefault();
+  deferredPrompt = event;
+  updateInstallButton();
+});
+
+// বাটনে চাপলে ইনস্টল চালু হবে
+installBtn.addEventListener("click", async () => {
+  if (isAppInstalled()) {
+    installBtn.classList.add("hidden");
+    return;
+  }
+
+  if (deferredPrompt) {
+    deferredPrompt.prompt();
+    const choice = await deferredPrompt.userChoice;
+    deferredPrompt = null;
+
+    if (choice.outcome === "accepted") {
+      installBtn.classList.add("hidden");
+    }
+  } else {
+    const isIOS = /iphone|ipad|ipod/i.test(navigator.userAgent);
+    if (isIOS) {
+      alert("iPhone-এ Safari-এর Share বাটনে চাপুন, তারপর 'Add to Home Screen' নির্বাচন করুন।");
+    } else {
+      alert("Chrome-এর উপরের ⋮ মেনুতে চাপুন, তারপর 'অ্যাপ ইনস্টল করুন' অথবা 'Add to Home Screen' নির্বাচন করুন।");
+    }
+  }
+});
+
+// ইনস্টল শেষ হলে বাটন লুকাবে
+window.addEventListener("appinstalled", () => {
+  installBtn.classList.add("hidden");
+  deferredPrompt = null;
+});
+
+if("serviceWorker"in navigator)window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(console.error));
+categories();renderProducts();updateCount();updatePaymentUI();
+</script>
+</body></html>
